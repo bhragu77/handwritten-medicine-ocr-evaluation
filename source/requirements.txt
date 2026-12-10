@@ -1,0 +1,9 @@
+torch
+torchvision
+transformers==5.3.0
+rapidfuzz==3.14.3
+pandas
+pillow
+sentencepiece
+numpy
+accelerate
