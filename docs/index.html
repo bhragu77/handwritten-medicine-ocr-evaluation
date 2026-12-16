@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safe handwritten medicine OCR · Bhragu Gour</title>
+<meta name="description" content="Reading handwritten medicine names while avoiding dangerous drug swaps. Interactive case study.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#edf1f7;--card:#fff;--ink:#132147;--mute:#4f5d7d;--pen:#2446c4;--bad:#b3261e;--ok:#14704c;--warn:#8a5a00;--tab:#f4cf45;--line:#ccd6e8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c142b;--card:#152042;--ink:#e9eefc;--mute:#a8b5d8;--pen:#93abff;--bad:#ff9289;--ok:#6ed6a9;--warn:#f0c25a;--tab:#8d7521;--line:#2f3f6c}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:10px max(16px,calc(50% - 480px))}
+nav a{color:var(--ink);text-decoration:none;font-size:15px}nav .sw{margin-left:auto}
+main{max-width:992px;margin:auto;padding:0 16px 60px}section{margin-top:64px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 14px}h2{font-size:28px;line-height:1.2;margin:0 0 12px}h3{margin:0 0 4px}
+a{color:var(--pen)}p{max-width:68ch}.mute{color:var(--mute)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.rx{border-top:12px solid var(--tab);transform:rotate(1.5deg)}
+.hand{font:700 46px/1.2 Caveat,cursive;color:var(--pen)}
+.btn,button{font:inherit;border:2px solid var(--pen);border-radius:8px;padding:7px 14px;background:var(--card);color:var(--pen);cursor:pointer;text-decoration:none;display:inline-block}
+.main,button[aria-pressed=true]{background:var(--pen);color:var(--bg)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.out{border-top:6px solid}.ok{color:var(--ok);border-color:var(--ok)}.warn{color:var(--warn);border-color:var(--warn)}.bad{color:var(--bad);border-color:var(--bad)}.out p,.out small{color:var(--ink)}
+input[type=text]{width:100%;font:700 42px Caveat,cursive;color:var(--pen);background:transparent;border:0;border-bottom:2px dashed var(--line)}
+input[type=range],select{width:100%}select{font:inherit;padding:8px;background:var(--card);color:var(--ink)}
+#result{font-size:30px;font-weight:700;overflow-wrap:anywhere}#verdict{font-weight:700;font-size:20px;border-left:6px solid;padding-left:12px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px;border-bottom:1px solid var(--line)}
+svg{width:100%;height:auto}svg text{fill:var(--ink);font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;padding:0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;border-top:5px solid var(--pen)}.flow li::before{content:counter(s);font:700 32px Caveat,cursive;color:var(--pen)}
+pre{overflow-x:auto;font-size:14px}
+.geek{display:none}body.tech .geek{display:block}body.tech .plain{display:none}
+</style>
+</head>
+<body>
+<nav>
+<a href="#why">Why it matters</a><a href="#try">Try it</a><a href="#results">Results</a><a href="#how">How it works</a><a href="#run">Run it</a>
+<span class="sw"><button id="bp" aria-pressed="true">Plain English</button> <button id="bt" aria-pressed="false">Technical</button></span>
+</nav>
+<main>
+<section class="two" style="margin-top:40px">
+<div>
+<h1>A wrong medicine is worse than no answer</h1>
+<p class="plain">This project teaches a computer to read handwritten medicine names, and to hold back when it isn’t sure enough to suggest one.</p>
+<p class="geek">Fine-tuned TrOCR-large with lexicon retrieval, likelihood rescoring and a margin-and-floor gate, evaluated on exact, critical and non-critical error.</p>
+<div class="row"><a class="btn main" href="#try">Try the safety check</a><a class="btn" href="https://github.com/bhragu77/handwritten-medicine-ocr-evaluation">View code</a><a class="btn" href="https://huggingface.co/bhragu07/trocr-medicine-v2">Model weights</a></div>
+<p class="mute">Built by Bhragu Gour, AI Engineer.</p>
+</div>
+<div class="card rx" aria-label="Illustration of a handwritten prescription"><span class="mute">Illustration</span><div class="hand">Hydr…zine 25 mg</div><p>Is it <b>Hydroxyzine</b> (for itching and anxiety) or <b>Hydralazine</b> (for blood pressure)? A few unclear letters decide it.</p></div>
+</section>
+
+<section id="why"><h2>Three things can happen</h2>
+<div class="two">
+<div class="card out ok"><h3>Exact</h3><p>The right medicine is read.</p><small class="geek">Prediction equals the ground truth.</small></div>
+<div class="card out warn"><h3>Non-critical error</h3><p>Wrong, but no other real medicine is named. A person can catch it.</p><small class="geek">Prediction is outside the lexicon, or UNKNOWN.</small></div>
+<div class="card out bad"><h3>Critical error</h3><p>A different real medicine is named. It looks believable, so it may slip through.</p><small class="geek">Prediction is a valid lexicon entry other than the truth.</small></div>
+</div></section>
+
+<section id="try"><h2>Try the safety check</h2>
+<p>Pick a story or type your own reading. <b>This is a simulation</b>: scores come from spelling similarity and a small demo drug list, not from the trained model.</p>
+<div class="row" id="ex"></div>
+<div class="two" style="align-items:start">
+<div class="card">
+<label for="raw">What the computer read</label><input type="text" id="raw" autocomplete="off">
+<label>What was really written<select id="truth"></select></label>
+<p><label>Lead needed over the runner-up: <b id="mv"></b><input type="range" id="margin" min="0" max="20" step="0.5" value="6"></label></p>
+<p><label>Lowest acceptable score: <b id="fv"></b><input type="range" id="floor" min="-8" max="0" step="0.5" value="-1"></label></p>
+</div>
+<div class="card" aria-live="polite">
+<span class="mute">Final answer</span><div id="result"></div>
+<p id="verdict"></p><p id="checks"></p>
+<table class="geek"><thead><tr><th>Candidate</th><th>Simulated score</th></tr></thead><tbody id="cands"></tbody></table>
+</div></div></section>
+
+<section id="results"><h2>What fine-tuning changed</h2>
+<p>The model got much better at reading names it had practised on. On <b>new names</b> it read more correctly, but it also swapped in a wrong medicine more often.</p>
+<div class="card scroll"><table><thead><tr><th>Calibration set, saved model (epoch 1)</th><th>Before</th><th>After</th></tr></thead><tbody>
+<tr><td>Seen names: exact match (higher is better)</td><td>37.8%</td><td class="ok">83.6%</td></tr>
+<tr><td>Seen names: critical error (lower is better)</td><td>1.3%</td><td class="ok">0.9%</td></tr>
+<tr><td>New names: exact match (higher is better)</td><td>30.2%</td><td class="ok">48.0%</td></tr>
+<tr><td>New names: critical error (lower is better)</td><td>4.0%</td><td class="bad">10.7% (worse)</td></tr>
+</tbody></table></div>
+<p class="geek">Figures come from the training log. Later epochs raised seen-name accuracy but critical error on new names kept rising (13.3%, then 14.2%), so the epoch 1 checkpoint was kept. These figures do not measure the gated pipeline.</p>
+<h2 style="margin-top:40px">Which model to start from</h2>
+<p class="plain">Five freely available models were tested before any training. Higher is better for reading, and further left is safer.</p>
+<p class="geek">Zero-shot screening on 450 calibration images, before fine-tuning. These use a different evaluation from the table above, so compare within each table only.</p>
+<div class="card scroll"><svg id="plot" viewBox="0 0 640 330" style="min-width:520px" role="img" aria-label="Exact match against critical error for five models"></svg></div>
+<div class="card scroll"><table><thead><tr><th>Model</th><th>Exact match</th><th>Critical error</th></tr></thead><tbody id="models"></tbody></table></div>
+<p><b>The trade-off:</b> TrOCR-large read the most names exactly but also made the most dangerous swaps in this screening. It was chosen as the base for fine-tuning, so controlling swaps on new names is the main open problem.</p></section>
+
+<section id="how"><h2>From picture to answer</h2>
+<ol class="flow">
+<li class="card"><h3>Read</h3><span class="plain">The model reads the handwriting.</span><span class="geek">Fine-tuned TrOCR-large generates raw text.</span></li>
+<li class="card"><h3>Shortlist</h3><span class="plain">Find similar medicine names.</span><span class="geek">RapidFuzz Levenshtein, top 15.</span></li>
+<li class="card"><h3>Compare</h3><span class="plain">Check each against the picture.</span><span class="geek">Rescore with token log probabilities.</span></li>
+<li class="card"><h3>Decide</h3><span class="plain">Accept only a clear winner.</span><span class="geek">Margin and floor; else raw text, or UNKNOWN if the raw text is a listed medicine.</span></li>
+</ol>
+<p class="geek">A reinforcement learning experiment trained a LoRA adapter on the fine-tuned model. Default predictions do not use it.</p>
+<p><b>Limit:</b> the gate lowers reliance on guesses but cannot guarantee safety. A clear misreading that spells another drug can still pass, so a pharmacist or clinician must verify.</p></section>
+
+<section id="run"><h2>Run it yourself</h2>
+<pre class="card">git clone https://github.com/bhragu77/handwritten-medicine-ocr-evaluation.git
+cd handwritten-medicine-ocr-evaluation/source
+pip install -r requirements.txt
+hf download bhragu07/trocr-medicine-v2 --local-dir ckpt/trocr_v2
+python predict.py --images &lt;DIR&gt; --lexicon &lt;FILE&gt; --out preds.csv</pre></section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const LEX="Amoxicillin,Ampicillin,Amlodipine,Amiodarone,Cetirizine,Sertraline,Metformin,Metronidazole,Hydroxyzine,Hydralazine,Prednisone,Prednisolone,Clonazepam,Clonidine,Lamotrigine,Lamivudine,Omeprazole,Esomeprazole,Paracetamol,Pantoprazole".split(",");
+const M=[["TrOCR-large",33.8,2.7],["Chandra OCR 2",27.6,1.3],["Qwen3.5-9B 8-bit",25.1,1.6],["Qwen3-VL-8B",21.1,1.3],["Qwen3.5-4B",20.9,0.9]];
+function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+function run(){
+const raw=$("raw").value.trim(),r=raw.toLowerCase(),m=+$("margin").value,f=+$("floor").value;
+$("mv").textContent=m;$("fv").textContent=f;
+const c=LEX.map(n=>[n,-((8*dist(r,n.toLowerCase())/Math.max(r.length,n.length))**2)]).sort((a,b)=>b[1]-a[1]);
+const gap=c[0][1]-c[1][1],a=c[0][1]>=f,b=gap>=m,listed=LEX.some(n=>n.toLowerCase()===r);
+const pred=!r?"UNKNOWN":a&&b?c[0][0]:listed?"UNKNOWN":raw;
+$("result").textContent=pred;
+const v=pred===$("truth").value?["ok","✓ Exact match"]:LEX.includes(pred)?["bad","✕ Critical error: a different real medicine"]:["warn","! Non-critical error: no other medicine was named"];
+$("verdict").className=v[0];$("verdict").textContent=v[1];
+$("checks").textContent=r?`${a?"✓":"✕"} Similar enough to ${c[0][0]}. ${b?"✓":"✕"} Clearly ahead of ${c[1][0]}.`:"Type a reading to test it.";
+$("cands").replaceChildren(...c.slice(0,4).map(([n,s])=>{const t=document.createElement("tr");t.innerHTML=`<td>${n}</td><td>${s.toFixed(2)}</td>`;return t}));
+}
+LEX.forEach(n=>$("truth").add(new Option(n,n)));
+const S=[["A small slip","Amoxicilin","Amoxicillin"],["A smudged word","Clonzpm","Clonazepam"],["The dangerous one","Hydralazine","Hydroxyzine"]];
+S.forEach(([l,r,t])=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>{$("raw").value=r;$("truth").value=t;run()};$("ex").append(b)});
+["raw","margin","floor","truth"].forEach(i=>$(i).oninput=run);
+$("ex").firstChild.click();
+const x=v=>60+v/3*540,y=v=>280-(v-15)/25*260;
+let g="";
+[0,1,2,3].forEach(v=>g+=`<text x="${x(v)}" y="300" text-anchor="middle">${v}%</text>`);
+[20,30,40].forEach(v=>g+=`<line x1="60" x2="600" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="20" y="${y(v)+4}">${v}%</text>`);
+M.forEach(([n,e,c])=>g+=`<circle cx="${x(c)}" cy="${y(e)}" r="8" fill="var(--pen)"><title>${n}: ${e}% exact, ${c}% critical</title></circle><text x="${x(c)+(c>2||c<1?-12:12)}" y="${y(e)+(n[0]==="Q"&&c<1.4&&c>1?14:4)}" text-anchor="${c>2||c<1?"end":"start"}">${n}</text>`);
+$("plot").innerHTML=g+`<text x="330" y="325" text-anchor="middle">Critical error (safer to the left)</text><text x="12" y="14">Exact match</text>`;
+$("models").innerHTML=M.map(([n,e,c])=>`<tr><td>${n}</td><td>${e}%</td><td>${c}%</td></tr>`).join("");
+function mode(t){document.body.classList.toggle("tech",t);$("bt").setAttribute("aria-pressed",t);$("bp").setAttribute("aria-pressed",!t)}
+$("bp").onclick=()=>mode(false);$("bt").onclick=()=>mode(true);
+</script>
+</body>
+</html>
