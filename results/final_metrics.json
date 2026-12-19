@@ -1,0 +1,173 @@
+{
+  "seen_report": {
+    "supervised": {
+      "n": 225,
+      "accuracy": 80.44,
+      "critical_rate": 0.89,
+      "coverage": 100.0,
+      "answered_accuracy": 80.44,
+      "medicine_precision": 98.69,
+      "correct_count": 181,
+      "critical_count": 2,
+      "rejected_count": 0
+    },
+    "hybrid": {
+      "n": 225,
+      "accuracy": 80.44,
+      "critical_rate": 0.44,
+      "coverage": 100.0,
+      "answered_accuracy": 80.44,
+      "medicine_precision": 99.33,
+      "correct_count": 181,
+      "critical_count": 1,
+      "rejected_count": 0
+    },
+    "nearest": {
+      "n": 225,
+      "accuracy": 91.11,
+      "critical_rate": 3.11,
+      "coverage": 100.0,
+      "answered_accuracy": 91.11,
+      "medicine_precision": 96.13,
+      "correct_count": 205,
+      "critical_count": 7,
+      "rejected_count": 0
+    },
+    "risk_constrained": {
+      "n": 225,
+      "accuracy": 68.89,
+      "critical_rate": 0.0,
+      "coverage": 73.33,
+      "answered_accuracy": 93.94,
+      "medicine_precision": 100.0,
+      "correct_count": 155,
+      "critical_count": 0,
+      "rejected_count": 60
+    },
+    "maximum_accuracy": {
+      "n": 225,
+      "accuracy": 91.56,
+      "critical_rate": 3.11,
+      "coverage": 100.0,
+      "answered_accuracy": 91.56,
+      "medicine_precision": 96.13,
+      "correct_count": 206,
+      "critical_count": 7,
+      "rejected_count": 0
+    }
+  },
+  "unseen_report": {
+    "supervised": {
+      "n": 225,
+      "accuracy": 49.33,
+      "critical_rate": 6.67,
+      "coverage": 100.0,
+      "answered_accuracy": 49.33,
+      "medicine_precision": 88.1,
+      "correct_count": 111,
+      "critical_count": 15,
+      "rejected_count": 0
+    },
+    "hybrid": {
+      "n": 225,
+      "accuracy": 49.78,
+      "critical_rate": 7.56,
+      "coverage": 100.0,
+      "answered_accuracy": 49.78,
+      "medicine_precision": 86.82,
+      "correct_count": 112,
+      "critical_count": 17,
+      "rejected_count": 0
+    },
+    "nearest": {
+      "n": 225,
+      "accuracy": 84.0,
+      "critical_rate": 16.0,
+      "coverage": 100.0,
+      "answered_accuracy": 84.0,
+      "medicine_precision": 84.0,
+      "correct_count": 189,
+      "critical_count": 36,
+      "rejected_count": 0
+    },
+    "risk_constrained": {
+      "n": 225,
+      "accuracy": 42.67,
+      "critical_rate": 1.33,
+      "coverage": 44.0,
+      "answered_accuracy": 96.97,
+      "medicine_precision": 96.97,
+      "correct_count": 96,
+      "critical_count": 3,
+      "rejected_count": 126
+    },
+    "maximum_accuracy": {
+      "n": 225,
+      "accuracy": 84.44,
+      "critical_rate": 15.56,
+      "coverage": 100.0,
+      "answered_accuracy": 84.44,
+      "medicine_precision": 84.44,
+      "correct_count": 190,
+      "critical_count": 35,
+      "rejected_count": 0
+    }
+  },
+  "overall_report": {
+    "supervised": {
+      "n": 450,
+      "accuracy": 64.89,
+      "critical_rate": 3.78,
+      "coverage": 100.0,
+      "answered_accuracy": 64.89,
+      "medicine_precision": 93.91,
+      "correct_count": 292,
+      "critical_count": 17,
+      "rejected_count": 0
+    },
+    "hybrid": {
+      "n": 450,
+      "accuracy": 65.11,
+      "critical_rate": 4.0,
+      "coverage": 100.0,
+      "answered_accuracy": 65.11,
+      "medicine_precision": 93.55,
+      "correct_count": 293,
+      "critical_count": 18,
+      "rejected_count": 0
+    },
+    "nearest": {
+      "n": 450,
+      "accuracy": 87.56,
+      "critical_rate": 9.56,
+      "coverage": 100.0,
+      "answered_accuracy": 87.56,
+      "medicine_precision": 89.41,
+      "correct_count": 394,
+      "critical_count": 43,
+      "rejected_count": 0
+    },
+    "risk_constrained": {
+      "n": 450,
+      "accuracy": 55.78,
+      "critical_rate": 0.67,
+      "coverage": 58.67,
+      "answered_accuracy": 95.08,
+      "medicine_precision": 98.66,
+      "correct_count": 251,
+      "critical_count": 3,
+      "rejected_count": 186
+    },
+    "maximum_accuracy": {
+      "n": 450,
+      "accuracy": 88.0,
+      "critical_rate": 9.33,
+      "coverage": 100.0,
+      "answered_accuracy": 88.0,
+      "medicine_precision": 89.66,
+      "correct_count": 396,
+      "critical_count": 42,
+      "rejected_count": 0
+    }
+  }
+}

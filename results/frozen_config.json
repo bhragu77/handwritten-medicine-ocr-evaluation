@@ -1,0 +1,24 @@
+{
+  "risk_constrained": {
+    "base_weight": 0.5,
+    "hybrid_weight": 0.5,
+    "similarity_weight": 6,
+    "agreement_bonus": 0,
+    "normalize_by_char_length": true,
+    "both_lists_bonus": 0,
+    "margin": 3,
+    "minimum_similarity": 0.75,
+    "fallback": "UNKNOWN"
+  },
+  "maximum_accuracy": {
+    "base_weight": 0.25,
+    "hybrid_weight": 0.75,
+    "similarity_weight": 12,
+    "agreement_bonus": 0,
+    "normalize_by_char_length": true,
+    "both_lists_bonus": 0,
+    "margin": 0,
+    "minimum_similarity": 0,
+    "fallback": "UNKNOWN"
+  }
+}

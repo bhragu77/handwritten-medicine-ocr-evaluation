@@ -27,3 +27,15 @@ scores_calib.json
 *.jpg
 *.jpeg
 *.png
+
+# Private release artifacts
+archive/
+*.tar
+*.tar.gz
+*.zip
+*.pem
+*.key
+kaggle.json
+scores_hybrid_calib.json
+report_predictions.csv
+rxguard-private*

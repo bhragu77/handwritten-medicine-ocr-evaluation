@@ -1,0 +1,126 @@
+{
+  "unseen_safe": {
+    "config": {
+      "base_weight": 0.5,
+      "hybrid_weight": 0.5,
+      "similarity_weight": 6,
+      "agreement_bonus": 0,
+      "normalize_by_char_length": true,
+      "both_lists_bonus": 0,
+      "margin": 3,
+      "minimum_similarity": 0.75,
+      "fallback": "UNKNOWN"
+    },
+    "seen": {
+      "accuracy": 70.22222222222223,
+      "critical": 0.0,
+      "coverage": 72.44444444444444,
+      "precision": 100.0,
+      "correct_count": 158,
+      "critical_count": 0,
+      "answered": 163
+    },
+    "unseen": {
+      "accuracy": 50.22222222222222,
+      "critical": 2.6666666666666665,
+      "coverage": 53.333333333333336,
+      "precision": 94.95798319327731,
+      "correct_count": 113,
+      "critical_count": 6,
+      "answered": 120
+    }
+  },
+  "balanced_safe": {
+    "config": {
+      "base_weight": 0.25,
+      "hybrid_weight": 0.75,
+      "similarity_weight": 6,
+      "agreement_bonus": 0,
+      "normalize_by_char_length": true,
+      "both_lists_bonus": 0,
+      "margin": 3,
+      "minimum_similarity": 0.75,
+      "fallback": "UNKNOWN"
+    },
+    "seen": {
+      "accuracy": 71.11111111111111,
+      "critical": 0.0,
+      "coverage": 74.22222222222223,
+      "precision": 100.0,
+      "correct_count": 160,
+      "critical_count": 0,
+      "answered": 167
+    },
+    "unseen": {
+      "accuracy": 49.77777777777778,
+      "critical": 2.6666666666666665,
+      "coverage": 52.888888888888886,
+      "precision": 94.91525423728814,
+      "correct_count": 112,
+      "critical_count": 6,
+      "answered": 119
+    }
+  },
+  "coverage_safe": {
+    "config": {
+      "base_weight": 0.0,
+      "hybrid_weight": 1.0,
+      "similarity_weight": 6,
+      "agreement_bonus": 0,
+      "normalize_by_char_length": true,
+      "both_lists_bonus": 0,
+      "margin": 3,
+      "minimum_similarity": 0.75,
+      "fallback": "UNKNOWN"
+    },
+    "seen": {
+      "accuracy": 72.0,
+      "critical": 0.0,
+      "coverage": 75.11111111111111,
+      "precision": 100.0,
+      "correct_count": 162,
+      "critical_count": 0,
+      "answered": 169
+    },
+    "unseen": {
+      "accuracy": 48.888888888888886,
+      "critical": 2.6666666666666665,
+      "coverage": 52.0,
+      "precision": 94.82758620689656,
+      "correct_count": 110,
+      "critical_count": 6,
+      "answered": 117
+    }
+  },
+  "accuracy": {
+    "config": {
+      "base_weight": 0.25,
+      "hybrid_weight": 0.75,
+      "similarity_weight": 12,
+      "agreement_bonus": 0,
+      "normalize_by_char_length": true,
+      "both_lists_bonus": 0,
+      "margin": 0,
+      "minimum_similarity": 0,
+      "fallback": "UNKNOWN"
+    },
+    "seen": {
+      "accuracy": 95.11111111111111,
+      "critical": 1.7777777777777777,
+      "coverage": 100.0,
+      "precision": 97.84946236559139,
+      "correct_count": 214,
+      "critical_count": 4,
+      "answered": 225
+    },
+    "unseen": {
+      "accuracy": 78.66666666666667,
+      "critical": 20.88888888888889,
+      "coverage": 100.0,
+      "precision": 79.01785714285714,
+      "correct_count": 177,
+      "critical_count": 47,
+      "answered": 225
+    }
+  }
+}

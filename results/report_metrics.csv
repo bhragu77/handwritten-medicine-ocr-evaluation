@@ -1,0 +1,16 @@
+group,images,method,exact_pct,critical_pct,coverage_pct,answered_accuracy_pct,medicine_precision_pct
+All,450,Supervised TrOCR,64.89,3.78,100,64.89,93.91
+All,450,Hybrid LoRA,65.11,4,100,65.11,93.55
+All,450,Nearest spelling,87.56,9.56,100,87.56,89.41
+All,450,With review,55.78,0.67,58.67,95.08,98.66
+All,450,Always answer,88,9.33,100,88,89.66
+Seen,225,Supervised TrOCR,80.44,0.89,100,80.44,98.69
+Seen,225,Hybrid LoRA,80.44,0.44,100,80.44,99.33
+Seen,225,Nearest spelling,91.11,3.11,100,91.11,96.13
+Seen,225,With review,68.89,0,73.33,93.94,100
+Seen,225,Always answer,91.56,3.11,100,91.56,96.13
+Unseen,225,Supervised TrOCR,49.33,6.67,100,49.33,88.1
+Unseen,225,Hybrid LoRA,49.78,7.56,100,49.78,86.82
+Unseen,225,Nearest spelling,84,16,100,84,84
+Unseen,225,With review,42.67,1.33,44,96.97,96.97
+Unseen,225,Always answer,84.44,15.56,100,84.44,84.44
